@@ -18,7 +18,7 @@
     "@angular/forms": "22.3.0",
     "@angular/platform-browser": "22.3.0",
     "@angular/router": "22.3.0",
-    "@ionic/angular": "9.0.13",
+    "@ionic/angular": "9.0.14",
     "@tensorflow/tfjs": "4.22.0",
     "brain.js": "1.6.1",
     "ionicons": "8.1.1",
