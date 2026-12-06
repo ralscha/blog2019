@@ -31,7 +31,7 @@
     "@angular/compiler-cli": "22.3.2",
     "local-web-server": "5.4.2",
     "prettier": "3.10.2",
-    "simple-git": "4.1.0",
+    "simple-git": "4.2.0",
     "typescript": "6.0.3"
   }
 }
