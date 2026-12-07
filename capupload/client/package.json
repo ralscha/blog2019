@@ -19,7 +19,7 @@
     "@angular/router": "22.3.2",
     "@capacitor/android": "8.6.3",
     "@capacitor/camera": "8.2.7",
-    "@capacitor/core": "8.6.3",
+    "@capacitor/core": "9.0.0",
     "@ionic/angular": "9.0.15",
     "@ionic/pwa-elements": "3.4.0",
     "ionicons": "8.1.1",
