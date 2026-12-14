@@ -8,9 +8,9 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "vite": "8.4.1"
+    "vite": "8.4.2"
   },
   "dependencies": {
-    "ky": "2.2.0"
+    "ky": "2.3.0"
   }
 }
