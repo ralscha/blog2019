@@ -136,12 +136,12 @@
 
   <ion-grid class="ion-no-margin">
     <ion-row>
-      <ion-col size="9">{{ progressStatus }}</ion-col>
-      <ion-col class="ion-text-right" size="3">{{ progress | percent: '1.1-1' }}</ion-col>
+      <ion-col size="9">{{ progressStatus() }}</ion-col>
+      <ion-col class="ion-text-right" size="3">{{ progress() | percent: '1.1-1' }}</ion-col>
     </ion-row>
   </ion-grid>
 
-  @if (result) {
+  @if (result(); as result) {
     <ion-card class="ion-no-margin ion-margin-bottom">
       <ion-card-header
         >Text Confidence: {{ result.confidence | number: '1.2-2' }} %</ion-card-header

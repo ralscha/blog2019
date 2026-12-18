@@ -1,10 +1,8 @@
 import {
   ChangeDetectionStrategy,
   AfterViewInit,
-  ChangeDetectorRef,
   Component,
   ElementRef,
-  inject,
   signal,
   viewChild,
 } from '@angular/core';
@@ -83,17 +81,16 @@ export class HomePage implements AfterViewInit {
   readonly fileInput = viewChild.required<ElementRef>('fileSelector');
   readonly canvas = viewChild.required<ElementRef>('canvas');
   readonly canvasContainer = viewChild.required<ElementRef>('canvasContainer');
-  result: Page | null = null;
+  readonly result = signal<Page | null>(null);
   words: Word[] | null = null;
   symbols: TesseractSymbol[] | null = null;
   selectedLine: Line | null = null;
   selectedWord: Word | null = null;
   selectedSymbol: TesseractSymbol | null = null;
   elementColumns: string[] = ['text', 'confidence'];
-  progressStatus: string | null = null;
-  progress: number | null = null;
+  readonly progressStatus = signal<string | null>(null);
+  readonly progress = signal<number | null>(null);
   language = signal('eng');
-  private readonly changeDetectionRef = inject(ChangeDetectorRef);
   private ctx!: CanvasRenderingContext2D;
   private selectedFile: File | null = null;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -116,10 +113,10 @@ export class HomePage implements AfterViewInit {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     this.selectedFile = (event.target as any).files[0];
 
-    this.progressStatus = '';
-    this.progress = null;
+    this.progressStatus.set('');
+    this.progress.set(null);
 
-    this.result = null;
+    this.result.set(null);
     this.words = null;
     this.symbols = null;
     this.selectedLine = null;
@@ -135,9 +132,8 @@ export class HomePage implements AfterViewInit {
     /* download files from 3rd party server
     const worker = await createWorker(this.language(), 1, {
       logger: progress => {
-        this.progressStatus = progress.status;
-        this.progress = progress.progress;
-        this.changeDetectionRef.markForCheck();
+        this.progressStatus.set(progress.status);
+        this.progress.set(progress.progress);
       }
     });
      */
@@ -147,9 +143,8 @@ export class HomePage implements AfterViewInit {
       corePath: 'tesseract7/',
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       logger: (progress: any) => {
-        this.progressStatus = progress.status;
-        this.progress = progress.progress;
-        this.changeDetectionRef.markForCheck();
+        this.progressStatus.set(progress.status);
+        this.progress.set(progress.progress);
       },
     });
 
@@ -158,19 +153,14 @@ export class HomePage implements AfterViewInit {
         const recognizeResult = await worker.recognize(this.selectedFile, undefined, {
           blocks: true,
         });
-        if (recognizeResult) {
-          this.result = recognizeResult.data;
-        } else {
-          this.result = null;
-        }
-        await worker.terminate();
+        this.result.set(recognizeResult.data);
       }
+      this.progressStatus.set(null);
     } catch (e) {
-      this.progressStatus = '' + e;
-      this.progress = null;
+      this.progressStatus.set(String(e));
     } finally {
-      this.progressStatus = null;
-      this.progress = null;
+      await worker.terminate();
+      this.progress.set(null);
     }
 
     // reset file input
