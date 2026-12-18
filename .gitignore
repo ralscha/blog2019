@@ -1,5 +1,15 @@
-/.project
+.project
+.classpath
+.settings/
+.idea/
 target
 node_modules
 bun.lock
 package-lock.json
+
+/capupload/client/android/.gradle/
+/capupload/client/android/app/src/main/assets/public/
+/capupload/client/android/capacitor-cordova-android-plugins/
+/capupload/client/android/local.properties
+/googlefont/src/assets/Fresca/
+/googlefont/src/assets/OpenSans/
