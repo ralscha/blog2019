@@ -10,14 +10,14 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/common": "22.3.2",
-    "@angular/compiler": "22.3.2",
-    "@angular/core": "22.3.2",
-    "@angular/forms": "22.3.2",
-    "@angular/platform-browser": "22.3.2",
-    "@angular/router": "22.3.2",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
     "@fortawesome/angular-fontawesome": "5.1.0",
-    "@ionic/angular": "9.0.15",
+    "@ionic/angular": "9.1.1",
     "@fortawesome/fontawesome-svg-core": "7.3.1",
     "@fortawesome/free-brands-svg-icons": "7.3.1",
     "@fortawesome/free-regular-svg-icons": "7.3.1",
@@ -26,12 +26,12 @@
     "tslib": "2.9.1"
   },
   "devDependencies": {
-    "@angular/build": "22.3.0",
-    "@angular/cli": "22.3.0",
-    "@angular/compiler-cli": "22.3.2",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
     "@ionic/angular-toolkit": "13.0.0",
     "local-web-server": "5.4.2",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "typescript": "6.0.3"
   }
 }
