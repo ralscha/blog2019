@@ -20,13 +20,15 @@ import org.jooq.PlainSQL;
 import org.jooq.QueryPart;
 import org.jooq.SQL;
 import org.jooq.Schema;
-import org.jooq.Select;
 import org.jooq.Stringly;
 import org.jooq.Table;
 import org.jooq.TableField;
+import org.jooq.TableLike;
 import org.jooq.TableOptions;
 import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
+import org.jooq.impl.Internal;
+import org.jooq.impl.LazySchema;
 import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
 
@@ -55,7 +57,7 @@ public class Earthquake extends TableImpl<EarthquakeRecord> {
     /**
      * The column <code>earthquake.id</code>.
      */
-    public final TableField<EarthquakeRecord, Long> ID = createField(DSL.name("id"), SQLDataType.BIGINT.nullable(false).identity(true), this, "");
+    public final TableField<EarthquakeRecord, Long> ID = createField(DSL.name("id"), SQLDataType.BIGINT.nullable(false).generatedByDefaultAsIdentity(), this, "");
 
     /**
      * The column <code>earthquake.time</code>.
@@ -97,7 +99,7 @@ public class Earthquake extends TableImpl<EarthquakeRecord> {
     }
 
     private Earthquake(Name alias, Table<EarthquakeRecord> aliased, Field<?>[] parameters, Condition where) {
-        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
+        super(alias, aliased == null ? new LazySchema(DSL.name(""), DSL.comment(""), () -> DefaultSchema.DEFAULT_SCHEMA) : null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
     }
 
     /**
@@ -148,7 +150,7 @@ public class Earthquake extends TableImpl<EarthquakeRecord> {
 
     @Override
     public Earthquake as(Table<?> alias) {
-        return new Earthquake(alias.getQualifiedName(), this);
+        return new Earthquake(alias.getUnqualifiedName(), this);
     }
 
     /**
@@ -180,7 +182,7 @@ public class Earthquake extends TableImpl<EarthquakeRecord> {
      */
     @Override
     public Earthquake where(Condition condition) {
-        return new Earthquake(getQualifiedName(), aliased() ? this : null, null, condition);
+        return new Earthquake(getQualifiedName(), aliased() ? this : null, null, Internal.condition(this, condition));
     }
 
     /**
@@ -247,7 +249,7 @@ public class Earthquake extends TableImpl<EarthquakeRecord> {
      * Create an inline derived table from this table
      */
     @Override
-    public Earthquake whereExists(Select<?> select) {
+    public Earthquake whereExists(TableLike<?> select) {
         return where(DSL.exists(select));
     }
 
@@ -255,7 +257,7 @@ public class Earthquake extends TableImpl<EarthquakeRecord> {
      * Create an inline derived table from this table
      */
     @Override
-    public Earthquake whereNotExists(Select<?> select) {
+    public Earthquake whereNotExists(TableLike<?> select) {
         return where(DSL.notExists(select));
     }
 }

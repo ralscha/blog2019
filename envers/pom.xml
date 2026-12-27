@@ -25,12 +25,12 @@
     <dependency>
       <groupId>org.glassfish.jaxb</groupId>
       <artifactId>jaxb-runtime</artifactId>
-      <version>4.0.9</version>
+      <version>4.0.10</version>
     </dependency>
     <dependency>
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
-      <version>2.5.252</version>
+      <version>2.6.260</version>
     </dependency>
   </dependencies>
 
@@ -62,7 +62,7 @@
             <path>
               <groupId>com.google.errorprone</groupId>
               <artifactId>error_prone_core</artifactId>
-              <version>2.53.0</version>
+              <version>2.54.0</version>
             </path>
           </annotationProcessorPaths>
         </configuration>

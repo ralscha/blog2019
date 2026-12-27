@@ -167,7 +167,7 @@ public class EarthquakeRecord extends UpdatableRecordImpl<EarthquakeRecord> {
         setMag(mag);
         setPlace(place);
         setEarthquakeId(earthquakeId);
-        resetChangedOnNotNull();
+        resetTouchedOnNotNull();
     }
 
     /**
@@ -185,7 +185,7 @@ public class EarthquakeRecord extends UpdatableRecordImpl<EarthquakeRecord> {
             setMag(value.getMag());
             setPlace(value.getPlace());
             setEarthquakeId(value.getEarthquakeId());
-            resetChangedOnNotNull();
+            resetTouchedOnNotNull();
         }
     }
 }

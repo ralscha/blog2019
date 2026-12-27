@@ -5,21 +5,16 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 
 import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.api.PushCommand;
 import org.eclipse.jgit.api.RemoteAddCommand;
 import org.eclipse.jgit.api.errors.GitAPIException;
-import org.eclipse.jgit.transport.SshSessionFactory;
 import org.eclipse.jgit.transport.SshTransport;
 import org.eclipse.jgit.transport.URIish;
-import org.eclipse.jgit.transport.ssh.jsch.JschConfigSessionFactory;
-import org.eclipse.jgit.transport.ssh.jsch.OpenSshConfig.Host;
+import org.eclipse.jgit.transport.sshd.SshdSessionFactoryBuilder;
 import org.eclipse.jgit.util.FS;
-
-import com.jcraft.jsch.JSch;
-import com.jcraft.jsch.JSchException;
-import com.jcraft.jsch.Session;
 
 public class Remote {
 
@@ -50,35 +45,22 @@ public class Remote {
       // pushCommand.setCredentialsProvider(new
       // UsernamePasswordCredentialsProvider("username", "personal-access-token"));
 
-      SshSessionFactory sshSessionFactory = new JschConfigSessionFactory() {
-        @Override
-        protected void configure(Host host, Session session) {
-          // do nothing
-        }
-
-        @Override
-        protected JSch createDefaultJSch(FS fs) throws JSchException {
-          JSch defaultJSch = super.createDefaultJSch(fs);
-          defaultJSch.addIdentity("c:/path/to/my/private_key");
-
-          // if key is protected with passphrase
-          // defaultJSch.addIdentity("c:/path/to/my/private_key", "my_passphrase");
-
-          return defaultJSch;
-        }
-      };
-
-      pushCommand = git.push();
-      pushCommand.setTransportConfigCallback(transport -> {
-        SshTransport sshTransport = (SshTransport) transport;
-        sshTransport.setSshSessionFactory(sshSessionFactory);
-      });
-      pushCommand.add(currentBranch);
-      pushCommand.setRemote("origin");
-      pushCommand.call();
-
+      var home = FS.DETECTED.userHome();
+      try (var sshSessionFactory = new SshdSessionFactoryBuilder()
+          .setHomeDirectory(home)
+          .setSshDirectory(home.toPath().resolve(".ssh").toFile())
+          .setDefaultIdentities(sshDir -> List.of(Path.of("c:/path/to/my/private_key")))
+          .build(null)) {
+        pushCommand = git.push();
+        pushCommand.setTransportConfigCallback(transport -> {
+          SshTransport sshTransport = (SshTransport) transport;
+          sshTransport.setSshSessionFactory(sshSessionFactory);
+        });
+        pushCommand.add(currentBranch);
+        pushCommand.setRemote("origin");
+        pushCommand.call();
+      }
     }
-
   }
 
 }

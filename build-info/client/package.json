@@ -15,23 +15,23 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "22.3.2",
-    "@angular/common": "22.3.2",
-    "@angular/compiler": "22.3.2",
-    "@angular/core": "22.3.2",
-    "@angular/forms": "22.3.2",
-    "@angular/platform-browser": "22.3.2",
-    "@angular/router": "22.3.2",
+    "@angular/animations": "22.3.4",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
     "rxjs": "7.8.2",
     "tslib": "2.9.1"
   },
   "devDependencies": {
-    "@angular/build": "22.3.0",
-    "@angular/cli": "22.3.0",
-    "@angular/compiler-cli": "22.3.2",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
     "local-web-server": "5.4.2",
-    "prettier": "3.10.2",
-    "simple-git": "4.2.1",
+    "prettier": "3.10.3",
+    "simple-git": "4.3.0",
     "typescript": "6.0.3"
   }
 }
